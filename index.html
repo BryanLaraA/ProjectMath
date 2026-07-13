@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fragua Infinita — Sumatoria, Productoria e Inducción</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.4/confetti.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <div id="hud">
+    <div class="hud-block">
+      <div>
+        <div class="hud-label">Puntaje</div>
+        <div id="scoreVal">0</div>
+      </div>
+    </div>
+    <div class="hud-block" id="hearts">
+      <span>🔥</span><span>🔥</span><span>🔥</span>
+    </div>
+    <div class="hud-block">
+      <div>
+        <div class="hud-label">Racha</div>
+        <div id="streakVal">x1</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="chainWrap">
+    <div id="chainTrack"><div id="chainFill"></div></div>
+    <div id="chainLabels">
+      <span id="lbl-sum">Fragua de Sumatoria</span>
+      <span id="lbl-prod">Molde de Productoria</span>
+      <span id="lbl-ind">Sello de Inducción</span>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <section class="panel" id="menuScreen">
+    <div class="anvil-hero">
+      <div class="infinity-glow">∞</div>
+      <h1 class="display">FRAGUA INFINITA</h1>
+      <div class="subtitle">Un herrero forja cadenas que nunca deberían romperse. Tú forjarás con Sumatorias, moldearás con Productorias y sellarás la cadena con el poder de la Inducción Matemática.</div>
+    </div>
+
+    <div class="stage-cards">
+      <div class="stage-card">
+        <div class="num mono">ETAPA 01</div>
+        <h3 class="display">Fragua de Σ</h3>
+        <p>Calcula sumatorias contra el reloj para forjar cada eslabón numérico.</p>
+      </div>
+      <div class="stage-card">
+        <div class="num mono">ETAPA 02</div>
+        <h3 class="display">Molde de Π</h3>
+        <p>Resuelve productorias para fundir el metal en cadenas exactas.</p>
+      </div>
+      <div class="stage-card">
+        <div class="num mono">ETAPA 03</div>
+        <h3 class="display">Sello ∀n</h3>
+        <p>Verifica el caso base y el paso inductivo para sellar la cadena por siempre.</p>
+      </div>
+    </div>
+
+    <ul class="rules-list">
+      <li>🔥 Tienes <b>3 llamas</b> (vidas). Cada respuesta incorrecta apaga una.</li>
+      <li>⏱️ Cada reto tiene un <b>tiempo límite</b>: responde antes de que se enfríe el metal.</li>
+      <li>⚡ Las respuestas correctas seguidas aumentan tu <b>multiplicador de racha</b>.</li>
+      <li>📜 Tras cada reto verás la <b>explicación matemática</b> del resultado.</li>
+    </ul>
+
+    <div class="cta-row">
+      <button class="btn" id="startBtn">Encender la fragua</button>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section class="panel hidden" id="gameScreen">
+    <div class="stage-tag" id="stageTag">ETAPA 01 · SUMATORIA</div>
+    <div class="q-head">
+      <div>
+        <div id="questionMeta">Reto 1 de 5</div>
+      </div>
+      <svg id="timerRing" viewBox="0 0 60 60">
+        <circle id="timerBg" cx="30" cy="30" r="24"></circle>
+        <circle id="timerBar" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="0"></circle>
+        <text id="timerNum" x="30" y="35" text-anchor="middle">25</text>
+      </svg>
+    </div>
+
+    <div id="stepPillWrap" class="step-pill hidden">
+      <span id="pill1">1 · Caso base</span>
+      <span id="pill2">2 · Paso inductivo</span>
+    </div>
+
+    <div class="formula-box" id="formulaBox">Σ</div>
+    <div class="formula-sub" id="formulaSub"></div>
+
+    <div id="answerArea"></div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div id="nextBtnRow" class="hidden">
+      <button class="btn" id="nextBtn">Siguiente reto →</button>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="panel hidden" id="resultsScreen">
+    <div class="rank display" id="rankTitle">Herrero Novato</div>
+    <div class="rank-sub" id="rankSub">Cadena forjada</div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="v" id="statScore">0</div><div class="l">Puntaje final</div></div>
+      <div class="stat-card"><div class="v" id="statAcc">0%</div><div class="l">Precisión</div></div>
+      <div class="stat-card"><div class="v" id="statStreak">0</div><div class="l">Mejor racha</div></div>
+    </div>
+
+    <div class="summary-note" id="summaryNote"></div>
+
+    <div class="cta-row">
+      <button class="btn" id="retryBtn">Reforjar de nuevo</button>
+      <button class="btn secondary" id="menuBtn">Volver al menú</button>
+    </div>
+  </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
