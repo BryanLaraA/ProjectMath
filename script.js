@@ -302,7 +302,7 @@
     setTimeout(()=>input.focus(), 50);
     input.addEventListener('keydown', e=>{ if(e.key==='Enter') checkNumeric(); });
     checkBtn.addEventListener('click', checkNumeric);
-    startTimer(120, ()=> handleTimeout());
+    startTimer(180, ()=> handleTimeout());
   }
  
   function checkNumeric(){
@@ -346,7 +346,7 @@
       </div>`;
     el('baseYes').addEventListener('click', ()=> checkBase(true));
     el('baseNo').addEventListener('click', ()=> checkBase(false));
-    startTimer(120, ()=> handleIndTimeout());
+    startTimer(180, ()=> handleIndTimeout());
   }
  
   function checkBase(said){
@@ -375,7 +375,7 @@
       b.addEventListener('click', ()=> checkInductiveStep(o, b));
       grid.appendChild(b);
     });
-    startTimer(120, ()=> handleIndTimeout());
+    startTimer(180, ()=> handleIndTimeout());
   }
  
   function checkInductiveStep(opt, btnEl){
